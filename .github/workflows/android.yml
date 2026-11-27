@@ -1,11 +1,11 @@
 
-name: Build CarLog APK
+name: Build CarLog 2.0 APK
 
 on:
   workflow_dispatch:
   push:
     paths:
-      - 'CarLog.zip'
+      - 'CarLog2.0.zip'
       - '.github/workflows/android.yml'
 
 jobs:
@@ -24,7 +24,7 @@ jobs:
 
       - name: Extract Android project
         run: |
-          unzip -q CarLog.zip -d .
+          unzip -q CarLog2.0.zip -d .
           chmod +x CarLog/gradlew
 
       - name: Build Android APK
@@ -35,5 +35,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: CarLog-APK
+          name: CarLog-2.0-APK
           path: CarLog/app/build/outputs/apk/debug/app-debug.apk
